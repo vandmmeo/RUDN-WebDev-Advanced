@@ -9,7 +9,7 @@ type BoardCardProps = Pick<Card, "id" | "title" | "isDone">;
 export function BoardCard({ id, title, isDone }: BoardCardProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const queryClient = useQueryClient();
-  const { mutate } = useMutation({
+  const { mutate, isPending, isError } = useMutation({
     mutationFn: deleteCard,
     onSuccess: () => {
       queryClient.setQueryData<Card[]>(["cards"], (cards) =>
@@ -31,12 +31,18 @@ export function BoardCard({ id, title, isDone }: BoardCardProps) {
         <button
           type="button"
           className={styles.remove}
+          disabled={isPending}
           aria-label={`Удалить карточку «${title}»`}
           onClick={() => dialog.current?.showModal()}
         >
-          Удалить
+          {isPending ? "Удаление…" : "Удалить"}
         </button>
       </div>
+      {isError && (
+        <p className={styles.error} role="alert">
+          Не удалось удалить карточку. Попробуйте ещё раз.
+        </p>
+      )}
 
       <dialog ref={dialog} className={styles.dialog} aria-label="Удаление карточки">
         <h3>Удалить карточку?</h3>
