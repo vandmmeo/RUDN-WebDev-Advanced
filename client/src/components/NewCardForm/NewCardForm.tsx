@@ -31,7 +31,7 @@ export function NewCardForm() {
           disabled={isPending}
           onChange={(event) => setInputText(event.target.value)}
         />
-        <button className={styles.button} type="submit" disabled={isPending}>
+        <button className={styles.button} type="submit" disabled={!title || isPending}>
           Добавить
         </button>
       </form>
