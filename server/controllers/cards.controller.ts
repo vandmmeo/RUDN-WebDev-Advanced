@@ -7,13 +7,7 @@ export async function getAll(_req: Request, res: Response) {
 }
 
 export async function create(req: Request, res: Response) {
-  const title = req.body?.title;
-  if (typeof title !== "string" || !title.trim()) {
-    res.status(400).json({ error: "Укажите название карточки" });
-    return;
-  }
-
-  const card = await cardsService.createCard(title.trim());
+  const card = await cardsService.createCard(req.body.title);
   res.status(201).json(card);
 }
 
