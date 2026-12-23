@@ -17,9 +17,15 @@ app.get("/cards", (_req, res) => {
 });
 
 app.post("/cards", (req, res) => {
+  const title = req.body?.title;
+  if (typeof title !== "string" || !title.trim()) {
+    res.status(400).json({ error: "Укажите название карточки" });
+    return;
+  }
+
   const card: Card = {
     id: crypto.randomUUID(),
-    title: req.body.title,
+    title: title.trim(),
     isDone: false,
     isUrgent: false,
   };
