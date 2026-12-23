@@ -1,4 +1,4 @@
-import express from "express";
+import express, { type ErrorRequestHandler } from "express";
 import type { Card } from "./types/card.ts";
 
 const app = express();
@@ -33,6 +33,38 @@ app.post("/cards", (req, res) => {
   cards.push(card);
   res.status(201).json(card);
 });
+
+app.delete("/cards/:id", (req, res) => {
+  const index = cards.findIndex((card) => card.id === req.params.id);
+  if (index === -1) {
+    res.status(404).json({ error: "Карточка не найдена" });
+    return;
+  }
+
+  cards.splice(index, 1);
+  res.status(204).end();
+});
+
+app.use((_req, res) => {
+  res.status(404).json({ error: "Маршрут не найден" });
+});
+
+const handleError: ErrorRequestHandler = (err, _req, res, next) => {
+  if (res.headersSent) {
+    next(err);
+    return;
+  }
+
+  if (err.status >= 400 && err.status < 500) {
+    res.status(err.status).json({ error: "Некорректный запрос" });
+    return;
+  }
+
+  console.error(err);
+  res.status(500).json({ error: "Внутренняя ошибка сервера" });
+};
+
+app.use(handleError);
 
 app.listen(port, () => {
   console.log(`Сервер запущен на http://localhost:${port}`);
