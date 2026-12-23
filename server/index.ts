@@ -1,14 +1,11 @@
 import express, { type ErrorRequestHandler } from "express";
-import * as cardsController from "./controllers/cards.controller.ts";
+import { cardsRouter } from "./routes/cards.routes.ts";
 
 const app = express();
 const port = 3001;
 
 app.use(express.json());
-
-app.get("/cards", cardsController.get);
-app.post("/cards", cardsController.post);
-app.delete("/cards/:id", cardsController.remove);
+app.use("/cards", cardsRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ error: "Маршрут не найден" });
