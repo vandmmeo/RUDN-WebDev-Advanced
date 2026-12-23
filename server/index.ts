@@ -45,6 +45,10 @@ app.delete("/cards/:id", (req, res) => {
   res.status(204).end();
 });
 
+app.use((_req, res) => {
+  res.status(404).json({ error: "Маршрут не найден" });
+});
+
 app.listen(port, () => {
   console.log(`Сервер запущен на http://localhost:${port}`);
 });
