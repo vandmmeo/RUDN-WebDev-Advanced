@@ -29,3 +29,11 @@ export async function deleteCard(id: string): Promise<boolean> {
   cards.splice(index, 1);
   return true;
 }
+
+export async function setCardDone(id: string, isDone: boolean): Promise<Card | undefined> {
+  const card = cards.find((item) => item.id === id);
+  if (!card) return undefined;
+
+  card.isDone = isDone;
+  return card;
+}
