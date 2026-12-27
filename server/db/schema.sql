@@ -1,12 +1,11 @@
-DROP TABLE IF EXISTS cards;
-DROP TABLE IF EXISTS users;
-
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id           INTEGER     GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   email        TEXT        NOT NULL UNIQUE,
-  display_name TEXT        NOT NULL
+  display_name TEXT        NOT NULL,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+DROP TABLE IF EXISTS cards;
 CREATE TABLE cards (
   id         INTEGER     GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   title      TEXT        NOT NULL,

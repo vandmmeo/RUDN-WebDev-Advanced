@@ -1,5 +1,6 @@
 INSERT INTO users (email, display_name)
-VALUES ('anna@example.com', 'Анна');
+VALUES ('anna@example.com', 'Анна')
+ON CONFLICT (email) DO NOTHING;
 
 INSERT INTO cards (title, is_done, is_urgent, owner_id)
 VALUES
