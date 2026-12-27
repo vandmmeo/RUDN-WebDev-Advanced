@@ -6,8 +6,8 @@ function parseCardId(value: string): number | undefined {
   return Number.isSafeInteger(id) && id > 0 ? id : undefined;
 }
 
-export async function getAll(_req: Request, res: Response) {
-  const cards = await cardsService.getAllCards();
+export async function getAll(req: Request, res: Response) {
+  const cards = await cardsService.getAllCards(req.query.hideDone === "true");
   res.json(cards);
 }
 
