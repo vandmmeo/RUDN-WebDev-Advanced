@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import type { Role } from "./types/user.ts";
 
-const secret = process.env.JWT_SECRET;
+const secret: string = process.env.JWT_SECRET ?? "";
 if (!secret) throw new Error("Укажите JWT_SECRET в server/.env");
 
 export type TokenPayload = { sub: string; role: Role };
@@ -18,3 +18,4 @@ export function readToken(token: string): TokenPayload {
   }
   return { sub: payload.sub, role: payload.role };
 }
+
