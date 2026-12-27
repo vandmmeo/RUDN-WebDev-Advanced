@@ -1,0 +1,94 @@
+type: collection.insomnia.rest/5.0
+name: Канбан
+description: Локальные запросы для проверки API доски
+meta:
+  id: 2bd2f34a-739c-43f9-958a-adc8094ee2af
+  created: 1798394400000
+  modified: 1798394400000
+environments:
+  - Base Environment:
+      private: false
+      value:
+        baseUrl: http://localhost:3001
+data:
+  - auth:
+      meta:
+        id: 8f73e5f7-4037-4a3e-80db-297fbbf1dc37
+        created: 1798394400000
+      requests:
+        - Регистрация:
+            meta:
+              id: 21fef4bd-d6b0-4f4e-8487-3f050b5e1b54
+              created: 1798394400000
+            method: POST
+            url: '{{ _.baseUrl }}/auth/register'
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "email": "ivan@example.com",
+                  "password": "test1234"
+                }
+            headers:
+              - Content-Type:
+                  value: application/json
+        - Вход Анной:
+            meta:
+              id: 3c023ec7-e1f0-4eb6-860e-a4149709be2a
+              created: 1798394400000
+            method: POST
+            url: '{{ _.baseUrl }}/auth/login'
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "email": "anna@example.com",
+                  "password": "qwerty123"
+                }
+            headers:
+              - Content-Type:
+                  value: application/json
+        - Выход:
+            meta:
+              id: 4f38b9fd-d48c-4da7-a0c0-23c6c1a8bc03
+              created: 1798394400000
+            method: POST
+            url: '{{ _.baseUrl }}/auth/logout'
+  - cards:
+      meta:
+        id: b3ef97a9-6d63-43a8-93da-1bf47624b84a
+        created: 1798394400000
+      requests:
+        - Получить карточки:
+            meta:
+              id: a02402d9-ea69-4683-81e9-e6950d201136
+              created: 1798394400000
+            method: GET
+            url: '{{ _.baseUrl }}/cards'
+        - Создать карточку:
+            meta:
+              id: 0b0c2d54-25dc-4fb9-86a3-27c9e6d7f91e
+              created: 1798394400000
+            method: POST
+            url: '{{ _.baseUrl }}/cards'
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "title": "Карточка из Insomnia"
+                }
+            headers:
+              - Content-Type:
+                  value: application/json
+        - Удалить карточку Анны:
+            meta:
+              id: 69b845b6-239c-4ff5-a28d-87d7d8564c71
+              created: 1798394400000
+            method: DELETE
+            url: '{{ _.baseUrl }}/cards/1'
+        - Удалить карточку Бориса:
+            meta:
+              id: ffa516ce-c7ab-4076-b6a8-f2aaa0d99000
+              created: 1798394400000
+            method: DELETE
+            url: '{{ _.baseUrl }}/cards/2'
