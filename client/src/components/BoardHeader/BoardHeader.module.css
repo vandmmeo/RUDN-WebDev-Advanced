@@ -19,3 +19,22 @@
   align-items: center;
   gap: 12px;
 }
+
+.filterButton {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.filterButton:hover {
+  background: var(--column-bg);
+}
+
+.filterButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
