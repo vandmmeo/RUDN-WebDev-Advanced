@@ -25,3 +25,4 @@ export async function setCardDone(id: string, isDone: boolean): Promise<Card> {
   if (!response.ok) throw new Error("Не удалось сохранить отметку");
   return response.json();
 }
+
