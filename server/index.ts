@@ -1,4 +1,5 @@
 import express, { type ErrorRequestHandler } from "express";
+import cookieParser from "cookie-parser";
 import { cardsRouter } from "./routes/cards.routes.ts";
 import { authRouter } from "./routes/auth.routes.ts";
 
@@ -6,6 +7,7 @@ const app = express();
 const port = 3001;
 
 app.use(express.json());
+app.use(cookieParser());
 app.use("/cards", cardsRouter);
 app.use("/auth", authRouter);
 
@@ -33,6 +35,7 @@ app.use(handleError);
 app.listen(port, () => {
   console.log(`Сервер запущен на http://localhost:${port}`);
 });
+
 
 
 
