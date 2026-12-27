@@ -3,12 +3,14 @@ import { fetchCards } from "./api/cards";
 import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
+import { useBoardFiltersStore } from "./stores/boardFiltersStore";
 import styles from "./App.module.css";
 
 function App() {
+  const hideDone = useBoardFiltersStore((state) => state.hideDone);
   const { data: cards, isPending, isError } = useQuery({
-    queryKey: ["cards"],
-    queryFn: fetchCards,
+    queryKey: ["cards", hideDone],
+    queryFn: () => fetchCards(hideDone),
   });
 
   return (
