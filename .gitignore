@@ -14,6 +14,8 @@ dist-ssr
 
 # Локальные настройки окружения: строка подключения к базе, пароли
 .env
+server/.env.test
+server/.npm-cache/
 
 # Editor directories and files
 .vscode/*
