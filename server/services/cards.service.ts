@@ -4,8 +4,8 @@ import * as cardsRepository from "../repositories/cards.repository.ts";
 // Временно, до темы 6: все карточки создаёт пользователь из seed.sql.
 const CURRENT_USER_ID = 1;
 
-export async function getAllCards(): Promise<Card[]> {
-  return cardsRepository.getAllCards();
+export async function getAllCards(hideDone = false): Promise<Card[]> {
+  return cardsRepository.getAllCards(hideDone);
 }
 
 export async function createCard(title: string): Promise<Card> {
