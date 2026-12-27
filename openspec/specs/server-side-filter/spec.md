@@ -1,8 +1,9 @@
-## Purpose
+# server-side-filter Specification
 
+## Purpose
 Передавать настройку скрытия выполненных карточек серверу и возвращать из PostgreSQL только те карточки, которые нужны доске.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Фильтрация выполненных карточек на сервере
 
