@@ -12,7 +12,7 @@ export async function getAll(req: Request, res: Response) {
 }
 
 export async function create(req: Request, res: Response) {
-  const card = await cardsService.createCard(req.body.title);
+  const card = await cardsService.createCard(req.body.title, req.user!.id);
   res.status(201).json(card);
 }
 
@@ -23,12 +23,15 @@ export async function remove(req: Request<{ id: string }>, res: Response) {
     return;
   }
 
-  const deleted = await cardsService.deleteCard(id);
-  if (!deleted) {
+  const result = await cardsService.deleteCard(id, req.user!.id, req.user!.role);
+  if (result === "missing") {
     res.status(404).json({ error: "Карточка не найдена" });
     return;
   }
-
+  if (result === "forbidden") {
+    res.status(403).json({ error: "Нельзя удалить чужую карточку" });
+    return;
+  }
   res.status(204).end();
 }
 
@@ -44,6 +47,5 @@ export async function setDone(req: Request<{ id: string }>, res: Response) {
     res.status(404).json({ error: "Карточка не найдена" });
     return;
   }
-
   res.json(card);
 }
