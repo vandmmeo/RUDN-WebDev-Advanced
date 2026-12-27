@@ -10,7 +10,9 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
 
   try {
     const payload = readToken(token);
-    req.user = { id: Number(payload.sub), role: payload.role };
+    const id = Number(payload.sub);
+    if (!Number.isSafeInteger(id) || id < 1) throw new Error("Некорректный id пользователя");
+    req.user = { id, role: payload.role };
     next();
   } catch {
     res.status(401).json({ error: "Требуется вход" });

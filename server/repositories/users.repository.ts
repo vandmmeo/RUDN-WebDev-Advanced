@@ -1,15 +1,10 @@
 import { pool } from "../db/pool.ts";
 import type { User } from "../types/user.ts";
 
-type UserRow = {
-  id: number;
-  email: string;
-  display_name: string;
-  role: "user" | "moderator";
-  password_hash: string;
-};
+type UserRow = { id: number; email: string; display_name: string; role: "user" | "moderator"; password_hash: string };
+type SafeUserRow = Omit<UserRow, "password_hash">;
 
-function toUser(row: UserRow): User {
+function toUser(row: SafeUserRow): User {
   return { id: row.id, email: row.email, displayName: row.display_name, role: row.role };
 }
 
@@ -27,18 +22,12 @@ export async function insert(email: string, displayName: string, passwordHash: s
 }
 
 export async function findByEmailWithHash(email: string): Promise<{ user: User; passwordHash: string } | null> {
-  const result = await pool.query<UserRow>(
-    "SELECT id, email, display_name, role, password_hash FROM users WHERE email = $1",
-    [email],
-  );
+  const result = await pool.query<UserRow>("SELECT id, email, display_name, role, password_hash FROM users WHERE email = $1", [email]);
   const row = result.rows[0];
   return row ? { user: toUser(row), passwordHash: row.password_hash } : null;
 }
 
 export async function findById(id: number): Promise<User | undefined> {
-  const result = await pool.query<UserRow>(
-    "SELECT id, email, display_name, role, password_hash FROM users WHERE id = $1",
-    [id],
-  );
+  const result = await pool.query<SafeUserRow>("SELECT id, email, display_name, role FROM users WHERE id = $1", [id]);
   return result.rows[0] ? toUser(result.rows[0]) : undefined;
 }
