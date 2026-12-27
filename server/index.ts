@@ -1,11 +1,13 @@
 import express, { type ErrorRequestHandler } from "express";
 import { cardsRouter } from "./routes/cards.routes.ts";
+import { authRouter } from "./routes/auth.routes.ts";
 
 const app = express();
 const port = 3001;
 
 app.use(express.json());
 app.use("/cards", cardsRouter);
+app.use("/auth", authRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ error: "Маршрут не найден" });
@@ -31,5 +33,6 @@ app.use(handleError);
 app.listen(port, () => {
   console.log(`Сервер запущен на http://localhost:${port}`);
 });
+
 
 
